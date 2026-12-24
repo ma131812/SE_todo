@@ -586,3 +586,10 @@ main {
     font-weight: 500;
 
 }
+
+.priority { font-size: 12px; font-weight: bold; padding: 2px 8px; border-radius: 8px; color: #fff; }
+.priority-low { background: #2e7d32; }
+.priority-medium { background: #a65f00; }
+.priority-high { background: #c62828; }
+
+

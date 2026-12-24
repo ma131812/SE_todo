@@ -84,7 +84,7 @@ document.getElementById("addTaskBtn").addEventListener("click", function () {
 
     taskTitle.value = "";
     taskDescription.value = "";
-
+    taskPriority.value = "medium";
     editBox.classList.remove("display_none");
     taskTitle.focus();
 });
@@ -96,7 +96,7 @@ document.querySelectorAll(".edit").forEach(btn => {
 
         taskTitle.value = taskBox.querySelector(".subject").textContent;
         taskDescription.value = taskBox.querySelector(".content").textContent;
-
+        taskPriority.value = taskBox.dataset.priority;
         editBox.classList.remove("display_none");
         taskTitle.focus();
     });
@@ -120,7 +120,8 @@ document.getElementById("saveBtn").addEventListener("click", async function (e) 
     const payload = {
         title: title,
         description: description,
-        id: currentTaskId
+        id: currentTaskId,
+        priority: taskPriority.value,
     };
 
     try {
