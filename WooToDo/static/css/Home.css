@@ -547,6 +547,15 @@ main {
 
 }
 
+.edit_box select {
+    background: none;
+    border: 1px solid #acacac;
+    padding: 4px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--Text);
+}
+
 .edit_buttons_box {
     display: flex;
     gap: 8px;

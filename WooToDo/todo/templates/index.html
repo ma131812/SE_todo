@@ -20,11 +20,11 @@
                 <div class="drop_menu">
                     <button class="go_done">انجام شده ها</button>
                 </div>
-                    {% comment %} <button class= "delete_all">حذف همه</button>                
-                    <div class="space_line"></div>
-                    <button class="ToggleMode">حالت تاریک/روشن</button>
-                    <button class="go_developers">توسعه دهندگان</button> {% endcomment %}
-                
+                {% comment %} <button class="delete_all">حذف همه</button>
+                <div class="space_line"></div>
+                <button class="ToggleMode">حالت تاریک/روشن</button>
+                <button class="go_developers">توسعه دهندگان</button> {% endcomment %}
+
             </div>
             <div tabindex="0" class="avatar_more">
                 <span class="user_name">{{user.username}}</span>
@@ -46,7 +46,8 @@
         <div class="task_box" data-task-id="{{ task.id }}">
             <div tabindex="0" class="Task" task-id="{{task.id}}">
                 <div class="Task_head">
-                    <input class="checkbox" type="checkbox" {% if task.is_done %}checked{% endif %} data-task-id="{{ task.id }}">
+                    <input class="checkbox" type="checkbox" {% if task.is_done %}checked{% endif %}
+                        data-task-id="{{ task.id }}">
                     <p class="subject">{{task.title}}</p>
                 </div>
                 <p class="content">{{task.discription}}</p>
@@ -58,7 +59,7 @@
             </div>
         </div>
         {% endfor %}
-        {% else  %}
+        {% else %}
         <div class="task_box" data-task-id="{{ task.id }}">
             <div tabindex="0" class="Task" task-id="{{task.id}}">
                 <div class="Task_head">
@@ -88,6 +89,12 @@
     <div class="edit_box display_none" id="editBox">
         <input type="text" id="taskTitle" placeholder="عنوان تسک...">
         <textarea id="taskDescription" placeholder="اگر توضیح اضافی داری می‌تونی اینجا بنویسی..."></textarea>
+        <select id="priority">
+            <option value="0" disabled selected>انتخاب اولویت</option>
+            <option value="1">کم</option>
+            <option value="2">متوسط</option>
+            <option value="3">زیاد</option>
+        </select>
         <div class="edit_buttons_box">
             <button type="submit" id="saveBtn">✅ ذخیره</button>
             <button type="button" id="cancelBtn">❌ لغو</button>
