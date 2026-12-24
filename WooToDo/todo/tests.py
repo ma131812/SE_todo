@@ -330,3 +330,60 @@ class TaskListCRUDTests(TestCase):
                 user=self.user
             ).exists()
         )
+
+
+
+
+
+class TaskPriorityTests(TestCase):
+
+    url = "/"
+
+    def setUp(self):
+        self.user, _ = User.objects.get_or_create(username="default")
+
+    def send(self, method, payload):
+        return method(
+            self.url,
+            data=json.dumps(payload),
+            content_type="application/json"
+        )
+
+    # TC-13: a new task gets Medium priority by default
+    def test_TC13_new_task_has_medium_priority(self):
+        response = self.send(self.client.post, {"title": "Default priority"})
+
+        self.assertEqual(response.status_code, 200)
+        task = TaskModel.objects.get(title="Default priority")
+        self.assertEqual(task.priority, "medium")
+
+    # TC-14: change Medium to High, then check database and task list
+    def test_TC14_edit_priority_to_high(self):
+        task = TaskModel.objects.create(title="Edit me", user=self.user)
+        self.assertEqual(task.priority, "medium")
+
+        response = self.send(self.client.put, {
+            "id": task.id,
+            "title": "Edit me",
+            "description": "",
+            "priority": "high"
+        })
+
+        self.assertEqual(response.status_code, 200)
+        task.refresh_from_db()
+        self.assertEqual(task.priority, "high")
+
+        page = self.client.get(self.url)
+        self.assertContains(
+            page, f'data-task-id="{task.id}" data-priority="high"'
+        )
+        self.assertContains(page, 'class="priority priority-high"')
+
+    # TC-15: an invalid priority is rejected
+    def test_TC15_reject_invalid_priority(self):
+        response = self.send(
+            self.client.post, {"title": "Bad", "priority": "urgent"}
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(TaskModel.objects.count(), 0)
