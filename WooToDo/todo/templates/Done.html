@@ -30,6 +30,7 @@
                 <div class="Task_head">
                     <input class="checkbox" type="checkbox" {% if task.is_done %}checked{% endif %} data-task-id="{{ task.id }}">
                     <p class="subject">{{task.title}}</p>
+                    <span class="priority priority-{{ task.priority }}">{{ task.get_priority_display }}</span>
                 </div>
                 <p class="content">{{task.discription}}</p>
             </div>

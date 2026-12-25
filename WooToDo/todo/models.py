@@ -1,6 +1,12 @@
 from django.db import models
 
 class TaskModel(models.Model):
+    class Priority(models.TextChoices):
+        LOW = "low", "کم"
+        MEDIUM = "medium", "متوسط"
+        HIGH = "high", "زیاد"
+
+    priority=models.CharField(max_length=6,choices=Priority.choices,default=Priority.MEDIUM)
     title=models.CharField(max_length=150,blank=False,null=False)
     discription=models.TextField(null=True,blank=True)
     created_time=models.DateTimeField(auto_now_add=True)

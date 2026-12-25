@@ -10,7 +10,7 @@ Before you begin, make sure the following are installed on your system:
 
 ### 1. Install Python
 
-- **Minimum required version:** Python 3.8 or higher
+- **Minimum required version:** Python 3.12 or higher
 - Check if Python is installed:
 
 ```bash
@@ -227,7 +227,7 @@ This project was developed for educational and personal purposes.
 
 ### ۱. نصب Python
 
-- **حداقل نسخه موردنیاز:** Python 3.8 یا بالاتر
+- **حداقل نسخه موردنیاز:** Python 3.12 یا بالاتر
 - بررسی نصب بودن Python:
 
 ```bash
@@ -429,3 +429,18 @@ OK
 ## لایسنس
 
 این پروژه برای اهداف آموزشی و شخصی توسعه داده شده است.
+
+## اقلام پیکربندی
+| قلم | مسیر |
+|---|---|
+| کد منبع | WooToDo/ |
+| ساختار پایگاه داده | WooToDo/*/migrations/ |
+| موارد آزمون | WooToDo/todo/tests.py |
+| پیکربندی | WooToDo/WooToDo/settings.py، .gitignore |
+| وابستگی‌ها | req.txt |
+| مستندات | readme.md، docs/ |
+
+خط مبنا: v1.0.0
+
+## اولویت وظایف
+هر وظیفه اولویت کم، متوسط یا زیاد دارد (پیش‌فرض: متوسط). پس از ارتقا `python manage.py migrate` را اجرا کنید.

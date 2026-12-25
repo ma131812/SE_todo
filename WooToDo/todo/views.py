@@ -14,6 +14,14 @@ from . import models
 
 from authentication import models as authmodel
 
+
+def validate_priority(priority):
+    """Return an error message if the priority is invalid, otherwise None."""
+    if priority not in models.TaskModel.Priority.values:
+        return "Priority must be low, medium or high."
+    return None
+
+
 def get_default_user():
     user, _ = authmodel.User.objects.get_or_create(username="default")
     return user
@@ -87,9 +95,14 @@ class TaskListCRUDView(View):
         if error:
             return error_response(error, 400)
         description=data.get("description")
+        priority=data.get("priority", models.TaskModel.Priority.MEDIUM)
+        error = validate_priority(priority)
+        if error:
+            return error_response(error, 400)
         models.TaskModel.objects.create(
             title=title.strip(),
             discription=description,
+            priority=priority,
             user = get_default_user()
         )
         return JsonResponse({
@@ -108,9 +121,13 @@ class TaskListCRUDView(View):
             error = validate_title(title)
             if error:
                 return error_response(error, 400)
+            priority = data.get("priority", task.priority)
+            error = validate_priority(priority)
+            if error:
+                return error_response(error, 400)
+            task.priority = priority
             task.title = title.strip()
             task.discription = data.get("description", "")
-
         else:
             task.is_done = not task.is_done
         task.save()

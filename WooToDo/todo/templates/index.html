@@ -20,11 +20,11 @@
                 <div class="drop_menu">
                     <button class="go_done">انجام شده ها</button>
                 </div>
-                    {% comment %} <button class= "delete_all">حذف همه</button>                
-                    <div class="space_line"></div>
-                    <button class="ToggleMode">حالت تاریک/روشن</button>
-                    <button class="go_developers">توسعه دهندگان</button> {% endcomment %}
-                
+                {% comment %} <button class="delete_all">حذف همه</button>
+                <div class="space_line"></div>
+                <button class="ToggleMode">حالت تاریک/روشن</button>
+                <button class="go_developers">توسعه دهندگان</button> {% endcomment %}
+
             </div>
             <div tabindex="0" class="avatar_more">
                 <span class="user_name">{{user.username}}</span>
@@ -43,14 +43,17 @@
     <main>
         {% if tasks %}
         {% for task in tasks %}
-        <div class="task_box" data-task-id="{{ task.id }}">
+        <div class="task_box" data-task-id="{{ task.id }}" data-priority="{{ task.priority }}">
             <div tabindex="0" class="Task" task-id="{{task.id}}">
                 <div class="Task_head">
-                    <input class="checkbox" type="checkbox" {% if task.is_done %}checked{% endif %} data-task-id="{{ task.id }}">
+                    <input class="checkbox" type="checkbox" {% if task.is_done %}checked{% endif %}
+                        data-task-id="{{ task.id }}">
                     <p class="subject">{{task.title}}</p>
+                    <span class="priority priority-{{ task.priority }}">{{ task.get_priority_display }}</span>
                 </div>
                 <p class="content">{{task.discription}}</p>
                 <p>{{task.created_time}}</p>
+                
             </div>
             <div tabindex="0" class="opt_btn">
                 <button class="edit" data-task-id="{{ task.id }}">✏️</button>
@@ -58,7 +61,7 @@
             </div>
         </div>
         {% endfor %}
-        {% else  %}
+        {% else %}
         <div class="task_box" data-task-id="{{ task.id }}">
             <div tabindex="0" class="Task" task-id="{{task.id}}">
                 <div class="Task_head">
@@ -88,6 +91,11 @@
     <div class="edit_box display_none" id="editBox">
         <input type="text" id="taskTitle" placeholder="عنوان تسک...">
         <textarea id="taskDescription" placeholder="اگر توضیح اضافی داری می‌تونی اینجا بنویسی..."></textarea>
+        <select id="taskPriority">
+            <option value="low">کم</option>
+            <option value="medium" selected>متوسط</option>
+            <option value="high">زیاد</option>
+        </select>
         <div class="edit_buttons_box">
             <button type="submit" id="saveBtn">✅ ذخیره</button>
             <button type="button" id="cancelBtn">❌ لغو</button>
