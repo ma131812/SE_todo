@@ -10,12 +10,13 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-SECRET_KEY = 'django-insecure-0inqiox)wna)ndlb$#1g%&fh*za(4yw59gfz*3gskr0ccqw5d%'
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'dev-only-key')
 
 DEBUG = True
 
